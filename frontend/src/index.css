@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-ivory text-ink font-body;
+}
+
+h1, h2, h3, .font-display {
+  font-family: theme('fontFamily.display');
+}
+
+/* Thin gold "thread" divider used between sections — a small nod to
+   embroidery thread on a Chaniya Choli, used sparingly as the page's
+   one recurring signature detail. */
+.thread-divider {
+  @apply flex items-center justify-center gap-3 text-gold;
+}
+.thread-divider::before,
+.thread-divider::after {
+  content: "";
+  @apply h-px w-12 bg-gold/50;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
