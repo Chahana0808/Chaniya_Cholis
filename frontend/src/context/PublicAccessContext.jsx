@@ -34,6 +34,10 @@ export function PublicAccessProvider({ children }) {
           setAccessCode("");
           setIsCodeVerified(false);
         }
+      } catch {
+        // If status check fails (cold start/network), fail closed and show gate.
+        setAccessEnabled(true);
+        setIsCodeVerified(false);
       } finally {
         setLoading(false);
       }
@@ -46,6 +50,7 @@ export function PublicAccessProvider({ children }) {
     await verifyPublicAccessRequest(password);
     sessionStorage.setItem("siteAccessCode", password);
     setAccessCode(password);
+    setAccessEnabled(true);
     setIsCodeVerified(true);
   }
 
