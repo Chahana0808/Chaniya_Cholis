@@ -1,5 +1,16 @@
 import { BASE_URL } from "./baseUrl.js";
 
+const REQUEST_TIMEOUT_MS = 12000;
+
+function fetchWithTimeout(url, options = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+  return fetch(url, { ...options, signal: controller.signal }).finally(() => {
+    clearTimeout(timeoutId);
+  });
+}
+
 function getPublicAccessHeaders() {
   const accessCode = sessionStorage.getItem("siteAccessCode");
   return accessCode ? { "x-site-access-code": accessCode } : {};
@@ -18,7 +29,7 @@ function buildQuery(filters = {}) {
 
 export async function fetchProducts(filters = {}) {
   const query = buildQuery(filters);
-  const res = await fetch(`${BASE_URL}/products${query ? `?${query}` : ""}`, {
+  const res = await fetchWithTimeout(`${BASE_URL}/products${query ? `?${query}` : ""}`, {
     headers: getPublicAccessHeaders(),
   });
   if (!res.ok) throw new Error("Failed to load products");
@@ -26,7 +37,7 @@ export async function fetchProducts(filters = {}) {
 }
 
 export async function fetchProductById(id) {
-  const res = await fetch(`${BASE_URL}/products/${id}`, {
+  const res = await fetchWithTimeout(`${BASE_URL}/products/${id}`, {
     headers: getPublicAccessHeaders(),
   });
   if (!res.ok) throw new Error("Product not found");
@@ -34,7 +45,7 @@ export async function fetchProductById(id) {
 }
 
 export async function fetchFilterOptions() {
-  const res = await fetch(`${BASE_URL}/products/filters`, {
+  const res = await fetchWithTimeout(`${BASE_URL}/products/filters`, {
     headers: getPublicAccessHeaders(),
   });
   if (!res.ok) throw new Error("Failed to load filter options");
@@ -42,7 +53,7 @@ export async function fetchFilterOptions() {
 }
 
 export async function createProduct(formData, token) {
-  const res = await fetch(`${BASE_URL}/products`, {
+  const res = await fetchWithTimeout(`${BASE_URL}/products`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },
     body: formData, // FormData — includes files, so no Content-Type header set manually
@@ -52,7 +63,7 @@ export async function createProduct(formData, token) {
 }
 
 export async function updateProduct(id, formData, token) {
-  const res = await fetch(`${BASE_URL}/products/${id}`, {
+  const res = await fetchWithTimeout(`${BASE_URL}/products/${id}`, {
     method: "PUT",
     headers: { Authorization: `Bearer ${token}` },
     body: formData,
@@ -62,7 +73,7 @@ export async function updateProduct(id, formData, token) {
 }
 
 export async function deleteProduct(id, token) {
-  const res = await fetch(`${BASE_URL}/products/${id}`, {
+  const res = await fetchWithTimeout(`${BASE_URL}/products/${id}`, {
     method: "DELETE",
     headers: { Authorization: `Bearer ${token}` },
   });

@@ -12,8 +12,20 @@ dotenv.config();
 const app = express();
 
 // Allow the deployed frontend (and local dev) to call this API
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "").split(",").map((o) => o.trim());
-app.use(cors({ origin: allowedOrigins }));
+const allowedOrigins = (process.env.CLIENT_ORIGIN || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.length === 0) return callback(null, true);
+      return callback(null, allowedOrigins.includes(origin));
+    },
+  })
+);
 
 app.use(express.json());
 

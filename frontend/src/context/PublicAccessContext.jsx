@@ -35,9 +35,9 @@ export function PublicAccessProvider({ children }) {
           setIsCodeVerified(false);
         }
       } catch {
-        // If status check fails (cold start/network), fail closed and show gate.
-        setAccessEnabled(true);
-        setIsCodeVerified(false);
+        // If status check fails (cold start/network), fail open so the app can render.
+        setAccessEnabled(false);
+        setIsCodeVerified(true);
       } finally {
         setLoading(false);
       }
