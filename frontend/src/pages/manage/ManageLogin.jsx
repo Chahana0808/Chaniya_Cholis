@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { manageLogin } from "../../api/manageAuth.js";
 import { useManageAuth } from "../../context/ManageAuthContext.jsx";
@@ -10,9 +10,11 @@ export default function ManageLogin() {
   const { login, isAuthenticated } = useManageAuth();
   const navigate = useNavigate();
 
-  if (isAuthenticated) {
-    navigate("/manage/dashboard", { replace: true });
-  }
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/manage/dashboard", { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
 
   async function handleSubmit(e) {
     e.preventDefault();
