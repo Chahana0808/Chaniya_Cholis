@@ -6,26 +6,53 @@ const PublicAccessContext = createContext(null);
 export function PublicAccessProvider({ children }) {
   const [accessEnabled, setAccessEnabled] = useState(false);
   const [accessCode, setAccessCode] = useState(() => sessionStorage.getItem("siteAccessCode") || "");
+  const [isCodeVerified, setIsCodeVerified] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchPublicAccessStatus()
-      .then((data) => {
-        setAccessEnabled(Boolean(data.enabled));
-      })
-      .finally(() => setLoading(false));
+    async function bootstrapAccess() {
+      try {
+        const data = await fetchPublicAccessStatus();
+        const enabled = Boolean(data.enabled);
+        setAccessEnabled(enabled);
+
+        if (!enabled) {
+          setIsCodeVerified(true);
+          return;
+        }
+
+        if (!accessCode) {
+          setIsCodeVerified(false);
+          return;
+        }
+
+        try {
+          await verifyPublicAccessRequest(accessCode);
+          setIsCodeVerified(true);
+        } catch {
+          sessionStorage.removeItem("siteAccessCode");
+          setAccessCode("");
+          setIsCodeVerified(false);
+        }
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    bootstrapAccess();
   }, []);
 
   async function unlockSite(password) {
     await verifyPublicAccessRequest(password);
     sessionStorage.setItem("siteAccessCode", password);
     setAccessCode(password);
-    setAccessEnabled(true);
+    setIsCodeVerified(true);
   }
 
   function lockSite() {
     sessionStorage.removeItem("siteAccessCode");
     setAccessCode("");
+    setIsCodeVerified(false);
   }
 
   return (
@@ -33,7 +60,7 @@ export function PublicAccessProvider({ children }) {
       value={{
         accessEnabled,
         accessCode,
-        hasAccess: !accessEnabled || Boolean(accessCode),
+        hasAccess: !accessEnabled || isCodeVerified,
         loading,
         unlockSite,
         lockSite,
