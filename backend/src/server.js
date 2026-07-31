@@ -14,7 +14,7 @@ const app = express();
 // Allow the deployed frontend (and local dev) to call this API
 const allowedOrigins = (process.env.CLIENT_ORIGIN || "")
   .split(",")
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
 app.use(
