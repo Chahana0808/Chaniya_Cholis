@@ -45,7 +45,7 @@ export default function ProductDetails() {
         <div className="mb-3"><AvailabilityBadge status={product.status} /></div>
         <h1 className="font-display text-4xl text-ink mb-2">{displayName}</h1>
         <p className="font-body text-2xl text-terracotta mb-6">
-          ${product.price.toLocaleString("en-US")}
+          ₹{product.price.toLocaleString("en-IN")}
         </p>
 
         {product.description && (
