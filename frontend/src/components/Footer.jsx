@@ -6,7 +6,7 @@ export default function Footer() {
           <span className="text-xs uppercase tracking-[0.3em]">Handpicked for Navratri</span>
         </div>
         <p className="font-body text-sm text-ink/70">
-          © {new Date().getFullYear()} Anaya Cholis. Made with care for every Navratri.
+          © {new Date().getFullYear()} Grace and Glow Ethnics. Made with care for every Navratri.
         </p>
       </div>
     </footer>

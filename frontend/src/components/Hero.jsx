@@ -26,8 +26,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="font-body text-ink/70 max-w-xl mx-auto"
         >
-          A small, handpicked collection — every piece photographed in detail so you can
-          browse from home and reach out when something catches your eye.
+          The clothes don't define you—they enhance you.
         </motion.p>
       </div>
 

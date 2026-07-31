@@ -3,7 +3,6 @@ import { NavLink } from "react-router-dom";
 const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -11,7 +10,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-ivory/90 backdrop-blur border-b border-ink/10">
       <nav className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
         <NavLink to="/" className="font-display text-2xl tracking-wide text-ink">
-          Anaya <span className="text-terracotta italic">Cholis</span>
+          Grace and Glow <span className="text-terracotta italic">Ethnics</span>
         </NavLink>
         <ul className="hidden sm:flex gap-8 font-body text-sm uppercase tracking-wider">
           {links.map((link) => (
