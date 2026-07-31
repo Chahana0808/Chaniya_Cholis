@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import ImageGallery from "../components/ImageGallery.jsx";
 import AvailabilityBadge from "../components/AvailabilityBadge.jsx";
-import WhatsAppButton from "../components/WhatsAppButton.jsx";
 import LoadingSpinner from "../components/LoadingSpinner.jsx";
 import { fetchProductById } from "../api/products.js";
 
@@ -45,7 +44,7 @@ export default function ProductDetails() {
         <div className="mb-3"><AvailabilityBadge status={product.status} /></div>
         <h1 className="font-display text-4xl text-ink mb-2">{displayName}</h1>
         <p className="font-body text-2xl text-terracotta mb-6">
-          ₹{product.price.toLocaleString("en-IN")}
+          ${product.price.toLocaleString("en-US")}
         </p>
 
         {product.description && (
@@ -64,7 +63,12 @@ export default function ProductDetails() {
         )}
 
         {product.status !== "sold" ? (
-          <WhatsAppButton product={product} />
+          <a
+            href="mailto:homerootshub@gmail.com"
+            className="inline-block rounded-full bg-terracotta text-white px-10 py-3 font-body text-sm uppercase tracking-wider shadow-card hover:bg-terracotta/90 transition-colors"
+          >
+            Enquire About This Piece
+          </a>
         ) : (
           <p className="text-ink/60 italic">This piece has been sold, but similar styles may be available — feel free to reach out.</p>
         )}

@@ -29,7 +29,7 @@ export default function ProductCard({ product }) {
         <div className="pt-3 px-1 flex items-baseline justify-between">
           <h3 className="font-display text-lg text-ink truncate">{displayName}</h3>
           <span className="font-body text-terracotta font-medium whitespace-nowrap ml-2">
-            ₹{product.price.toLocaleString("en-IN")}
+            ${product.price.toLocaleString("en-US")}
           </span>
         </div>
       </Link>
