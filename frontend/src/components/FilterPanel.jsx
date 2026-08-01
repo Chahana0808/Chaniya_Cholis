@@ -24,7 +24,7 @@ export default function FilterPanel({ filters, setFilters }) {
   }
 
   function clearAll() {
-    setFilters({ minPrice: "", maxPrice: "", availability: "", sort: "newest" });
+    setFilters({ minPrice: "", maxPrice: "", availability: "", sort: "priceAsc" });
   }
 
   const selectedPriceLabel =
@@ -63,7 +63,7 @@ export default function FilterPanel({ filters, setFilters }) {
         <option value="booked">Booked only</option>
       </select>
 
-      {(filters.minPrice || filters.maxPrice || filters.availability || filters.sort !== "newest") && (
+      {(filters.minPrice || filters.maxPrice || filters.availability || filters.sort !== "priceAsc") && (
         <button
           onClick={clearAll}
           className="text-sm text-terracotta underline underline-offset-2 hover:text-ink transition-colors"
