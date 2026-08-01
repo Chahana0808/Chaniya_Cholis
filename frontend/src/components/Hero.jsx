@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-blush/30 via-cream/40 to-ivory">
-      <div className="max-w-6xl mx-auto px-6 pt-16 pb-20 text-center">
+      <div className="max-w-6xl mx-auto px-6 pt-16 pb-20 text-center relative z-10">
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}

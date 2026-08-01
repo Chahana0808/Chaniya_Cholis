@@ -18,8 +18,6 @@ export async function getProducts(req, res, next) {
       // used by the /manage dashboard — no status filter at all
     } else if (availability) {
       filter.status = availability;
-    } else {
-      filter.status = { $ne: "sold" }; // public default: hide sold items
     }
 
     if (minPrice || maxPrice) {
