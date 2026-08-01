@@ -1,10 +1,8 @@
 const PRICE_RANGES = [
   { label: "Any price", min: "", max: "" },
-  { label: "Under $60", min: "", max: "59.99" },
-  { label: "$60 - $84", min: "60", max: "84.99" },
-  { label: "$85 - $109", min: "85", max: "109.99" },
-  { label: "$110 - $134", min: "110", max: "134.99" },
-  { label: "$135 - $150", min: "135", max: "150" },
+  { label: "Up to $60", min: "", max: "60" },
+  { label: "Up to $75", min: "", max: "75" },
+  { label: "Up to $100", min: "", max: "100" },
 ];
 
 const SORT_OPTIONS = [
@@ -58,9 +56,10 @@ export default function FilterPanel({ filters, setFilters }) {
         onChange={(e) => update("availability", e.target.value)}
         className="rounded-full border border-ink/20 bg-white/70 px-4 py-2 text-sm font-body focus:outline-none focus:ring-2 focus:ring-terracotta/40"
       >
-        <option value="">Available &amp; Booked</option>
+        <option value="">All products</option>
         <option value="available">Available only</option>
         <option value="booked">Booked only</option>
+        <option value="sold">Sold only</option>
       </select>
 
       {(filters.minPrice || filters.maxPrice || filters.availability || filters.sort !== "priceAsc") && (
