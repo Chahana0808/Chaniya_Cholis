@@ -20,7 +20,9 @@ export default function ProductCard({ product }) {
             src={product.images[0]}
             alt={displayName}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+              product.status === "sold" ? "brightness-75" : ""
+            }`}
           />
           <div className="absolute top-3 right-3">
             <AvailabilityBadge status={product.status} />
