@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import App from "./App.jsx";
 import { BASE_URL } from "./api/baseUrl.js";
 import { ManageAuthProvider } from "./context/ManageAuthContext.jsx";
@@ -19,6 +20,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <ManageAuthProvider>
           <App />
           <Analytics />
+          <SpeedInsights />
         </ManageAuthProvider>
       </PublicAccessProvider>
     </BrowserRouter>
